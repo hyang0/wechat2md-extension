@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "微信公众号转 Markdown",
+  "version": "1.0.0",
+  "description": "将微信公众号文章转为 Markdown 文件，并下载文章中的图片到本地",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "host_permissions": ["https://mp.weixin.qq.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mp.weixin.qq.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "微信公众号转 Markdown"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

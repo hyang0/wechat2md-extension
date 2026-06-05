@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微信公众号转 Markdown</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+    }
+    .container { padding: 20px; }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: #07c160;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .header-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #191919;
+    }
+    .header-subtitle {
+      font-size: 11px;
+      color: #999;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #07c160;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .btn-primary:hover { background: #06ad56; }
+    .btn-primary:disabled {
+      background: #a8e6c1;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #f5f5f5;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .btn-secondary:hover { background: #e8e8e8; }
+
+    .status-area {
+      min-height: 40px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #f8f9fa;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #666;
+      word-break: break-all;
+    }
+    .status-area.success { background: #e8f5e9; color: #2e7d32; }
+    .status-area.error { background: #ffebee; color: #c62828; }
+    .status-area.info { background: #e3f2fd; color: #1565c0; }
+
+    .url-input-area {
+      margin-bottom: 12px;
+    }
+    .url-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 8px;
+    }
+    .url-input:focus { border-color: #07c160; }
+
+    .hint {
+      font-size: 11px;
+      color: #aaa;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .progress-bar-outer {
+      height: 4px;
+      background: #eee;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+      display: none;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background: #07c160;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #666;
+      margin: 4px 0;
+    }
+    .check-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .check-dot.pending { background: #ddd; }
+    .check-dot.running { background: #ffd54f; animation: pulse 1s infinite; }
+    .check-dot.done { background: #07c160; }
+    .check-dot.failed { background: #e53935; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">M</div>
+      <div>
+        <div class="header-title">微信公众号 → Markdown</div>
+        <div class="header-subtitle">图文一键转存，图片自动下载</div>
+      </div>
+    </div>
+
+    <button id="btn-convert" class="btn btn-primary">
+      转换当前文章为 Markdown
+    </button>
+
+    <div id="status-area" class="status-area">
+      <span>点击按钮开始转换当前页面</span>
+    </div>
+
+    <div id="progress-bar" class="progress-bar-outer">
+      <div class="progress-bar-inner" style="width: 0%"></div>
+    </div>
+
+    <div class="url-input-area">
+      <input
+        type="text"
+        id="url-input"
+        class="url-input"
+        placeholder="粘贴微信公众号文章链接..."
+      >
+      <button id="btn-open-and-convert" class="btn btn-secondary">
+        打开链接并转换
+      </button>
+    </div>
+
+    <div class="hint">
+      扩展会为每篇文章创建专用目录<br>
+      包含 Markdown 文件 + 图片文件夹
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
